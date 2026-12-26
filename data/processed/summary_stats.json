@@ -1,0 +1,69 @@
+{
+  "source_doi": "10.5061/dryad.ttdz08kzn",
+  "zenodo_mirror_id": 5797006,
+  "sha256": "593bcdaf9ea686fba345aa16f3b57efcd6a27ce5953694d495a964a759a1b25d",
+  "n_total_captures": 4149,
+  "year_min": 1983,
+  "year_max": 2018,
+  "n_years": 36,
+  "n_fp_positive": 2123,
+  "n_fp_negative": 2026,
+  "pooled_prevalence": 0.5116895637503013,
+  "mean_annual_prevalence": 0.49287259061930044,
+  "sd_annual_prevalence": 0.10498218674971428,
+  "min_annual_prevalence": {
+    "year": 1993,
+    "value": 0.2833333333333333
+  },
+  "max_annual_prevalence": {
+    "year": 1998,
+    "value": 0.718562874251497
+  },
+  "peak_scl_bin": {
+    "bin": "35-39.9",
+    "value": 0.7326315789473684,
+    "n": 950
+  },
+  "seasonal_chi2": {
+    "statistic": 42.05017086132913,
+    "p_value": 3.914964889508765e-09,
+    "dof": 3
+  },
+  "obs_state_counts": {
+    "confirmed_I": 2123,
+    "unknown_SR": 1890,
+    "confirmed_R": 79,
+    "confirmed_S": 57
+  },
+  "scl_by_state": {
+    "confirmed_I": {
+      "count": 2123,
+      "mean": 41.824870466321244,
+      "std": 7.434571244828377,
+      "median": 40.3
+    },
+    "confirmed_R": {
+      "count": 79,
+      "mean": 53.84683544303797,
+      "std": 8.985156355288655,
+      "median": 54.6
+    },
+    "confirmed_S": {
+      "count": 57,
+      "mean": 35.47894736842105,
+      "std": 5.64622936259568,
+      "median": 34.5
+    },
+    "unknown_SR": {
+      "count": 1890,
+      "mean": 47.339386243386244,
+      "std": 11.044931160246811,
+      "median": 47.0
+    }
+  },
+  "l0_cm": 25.0,
+  "growth_cm_per_year": 4.0,
+  "scl_q95_cm": 63.1,
+  "mean_residence_years_observed": 4.87003133285129,
+  "est_lagoon_residence_span_years": 9.525
+}

@@ -1,0 +1,25 @@
+# Segredos / chaves locais (nunca enviar para o GitHub)
+.env
+.env.*
+*.env
+
+# Arquivos locais de estudo / podcast (não pertencem ao repositório científico)
+_estudos_locais/
+podcast_*.mp3
+podcast_roteiro_completo.md
+amostras_vozes/
+
+# Arquivos temporários / caches Python e LaTeX
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz

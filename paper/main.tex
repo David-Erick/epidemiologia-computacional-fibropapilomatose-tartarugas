@@ -1,0 +1,243 @@
+% Artigo científico no formato Nature Scientific Reports (2 colunas, 5–6 páginas)
+% Disciplina: Epidemiologia Computacional — BSI / UFRPE
+\documentclass[9pt,a4paper,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{helvet}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[top=1.55cm,bottom=1.65cm,left=1.45cm,right=1.45cm,columnsep=0.58cm]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=srBlue,citecolor=srBlue,urlcolor=srBlue]{hyperref}
+\urlstyle{same}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{fancyhdr}
+
+% Cores inspiradas na identidade visual da Nature Scientific Reports
+\definecolor{srBlue}{HTML}{004B87}
+\definecolor{srDark}{HTML}{1E1E1E}
+\definecolor{srGray}{HTML}{555555}
+\definecolor{srRule}{HTML}{D0D7DE}
+
+% Cabeçalhos e rodapés discretos
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{srRule}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\scriptsize\color{srGray}SCIENTIFIC REPORTS \textbar\ EPIDEMIOLOGIA COMPUTACIONAL (BSI--UFRPE)}
+\fancyhead[R]{\sffamily\scriptsize\color{srGray}Modelagem mecanística da fibropapilomatose em \textit{Chelonia mydas}}
+\fancyfoot[C]{\sffamily\footnotesize\color{srGray}\thepage}
+
+\fancypagestyle{firstpage}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\sffamily\footnotesize\color{srGray}\thepage}
+}
+
+% Títulos de seção no estilo Scientific Reports (sans-serif, azul escuro, sem numeração pesada)
+\titleformat{\section}{\sffamily\bfseries\normalsize\color{srBlue}}{}{0em}{}[\vspace{-0.35em}\color{srRule}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titleformat{\subsection}{\sffamily\bfseries\small\color{srDark}}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+
+% Legendas compactas no estilo Nature
+\captionsetup{
+  font={sf,footnotesize},
+  labelfont={bf,color=srDark},
+  labelsep=period,
+  skip=4pt
+}
+
+\setlength{\parskip}{2.2pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\twocolumn[
+  \begin{@twocolumnfalse}
+    \thispagestyle{firstpage}
+    {\sffamily\bfseries\scriptsize\color{srBlue}OPEN \quad\textbar\quad ARTIGO CIENTÍFICO --- EPIDEMIOLOGIA COMPUTACIONAL (UFRPE)}\vspace{3pt}
+
+    {\sffamily\bfseries\Large\color{srDark}
+      Modelagem Compartimental Mecanística, Identificabilidade e Limiares Críticos ($R_0 = 1$) da Fibropapilomatose em Tartarugas-Verdes (\textit{Chelonia mydas}): 36 Anos de Dados Empíricos\par}
+    \vspace{5pt}
+
+    {\sffamily\normalsize\bfseries David Erick$^{1,*}$\par}
+    \vspace{2pt}
+    {\sffamily\footnotesize\color{srGray}
+      $^{1}$Bacharelado em Sistemas de Informação, Departamento de Computação, Universidade Federal Rural de Pernambuco (UFRPE), Recife, PE, Brasil.\\
+      $^{*}$Repositório e código-fonte: \url{https://github.com/David-Erick/epidemiologia-computacional-fibropapilomatose-tartarugas}\par}
+    \vspace{5pt}
+
+    \noindent\color{srBlue}\rule{\textwidth}{1.1pt}\color{srDark}\vspace{4pt}
+    {\sffamily\bfseries\small Resumo}\vspace{2pt}
+
+    \noindent{\small
+      A fibropapilomatose (FP), doença neoplásica associada ao herpesvírus quelonídeo 5 (ChHV5), atinge prevalências hiperendêmicas em juvenis de tartaruga-verde (\textit{Chelonia mydas}). Embora estudos empíricos de longa duração tenham descrito a trajetória clínica individual por meio de regressões estatísticas fenomenológicas, tais abordagens não quantificam a força de infecção mecanística, a razão reprodutiva básica ($R_0$), a estabilidade dinâmica ou o efeito de intervenções de conservação. Neste trabalho, desenvolvemos uma biblioteca científica reprodutível em Python fundamentada nos modelos compartimentais de Keeling \& Rohani (SIR, SIRS, SEIR, SEIRS, SICR, mortalidade induzida e mapa discreto de Reed--Frost), calibrada por máxima verossimilhança (MLE) sobre 4.149 capturas reais de 36 anos (1983--2018) na \textit{Indian River Lagoon}, Flórida. O modelo de coorte SEIR superou decisivamente o SIR ($\Delta\mathrm{AICc} = -65{,}2$; peso de Akaike $w = 0{,}739$), revelando um período pré-patente/latente de $0{,}79$ ano ($\approx 9{,}5$ meses), duração clínica média de $5{,}51$ anos e ausência de perda de imunidade ($\hat{w}_{\mathrm{SIRS}} = 0$). Demonstramos analítica e numericamente que $R_0$ é estritamente invariante à taxa de crescimento somático ($g \in \{3, 4, 5\}$ cm/ano), situando o sistema em regime hiperendêmico ($R_0 = 7{,}17$; IC 95\%: $6{,}85$--$7{,}53$ no SEIR Tipo II; triangulação entre $3{,}78$ e $7{,}17$). Na série longitudinal, o SEIR com forçamento ambiental periódico ($T_f = 7{,}21$ anos; $w = 1{,}000$) reproduziu o pico espectral empírico (FFT: $7{,}20$ anos), enquanto a análise Jacobiana ($\Lambda = -0{,}534 \pm 0{,}183\,i$) comprovou que ciclos endógenos amortecem em $\approx 1{,}9$ ano. Experimentos contrafactuais indicam que a mitigação ambiental requer redução de $86{,}1\%$ em $\beta$ para cruzar o \textit{tipping point} $R_0 = 1$, ao passo que a reabilitação clínica isolada torna-se incapaz de eliminar a enzootia na presença de portadores subclínicos ($R_0^{\mathrm{port}} = 1{,}22 > 1$).
+    }\vspace{5pt}
+    \noindent\color{srRule}\rule{\textwidth}{0.6pt}\color{srDark}\vspace{6pt}
+  \end{@twocolumnfalse}
+]
+
+\section*{Introdução}
+
+A fibropapilomatose (FP) é uma panzootia debilitante que acomete tartarugas marinhas em zonas costeiras tropicais e subtropicais, com maior incidência em juvenis neríticos de tartaruga-verde (\textit{Chelonia mydas})~\cite{herbst1994fibropapillomatosis,chaloupka2009temporal,rossi2016fibropapillomatosis}. Associada ao \textit{Chelonid alphaherpesvirus 5} (ChHV5), a enfermidade caracteriza-se pelo crescimento de fibropapilomas cutâneos e viscerais que comprometem a visão, a natação e o forrageamento, frequentemente modulados por estressores ambientais como eutrofização costeira e proliferação de macroalgas ricas em arginina~\cite{van2010eutrophication}.
+
+Um marco empírico recente é o conjunto de 36 anos de monitoramento contínuo (1983--2018; $N = 4.149$ capturas) na \textit{Indian River Lagoon} (IRL), Flórida, analisado por Kelley \textit{et al.}~\cite{kelley2022longterm,kelley2022dataset}. Utilizando uma regressão ordinal logística bayesiana em OpenBUGS ($\sim 8$ horas de execução), os autores estimaram que a maioria dos juvenis adquire e posteriormente regride dos tumores ao longo do crescimento. Contudo, como destacam Keeling \& Rohani~\cite{keeling2008modeling} (Cap.~1), modelos puramente fenomenológicos descrevem correlações entre prevalência e tamanho corporal, mas carecem de mecanismos de transmissão ($\lambda = \beta I$): eles não estimam $R_0$, não explicam a origem das oscilações multianuais, não distinguem transmissão dependente de frequência daquela dependente de densidade sob mortalidade letal e não permitem simular cenários contrafactuais de manejo.
+
+\textbf{Relevância e utilidade do código desenvolvido.} O software científico aberto produzido neste trabalho preenche exatamente essa lacuna metodológica em menos de 90 segundos de execução reprodutível. Ele serve a quatro propósitos integrados: (i) traduzir os fundamentos matemáticos da teoria compartimental clássica~\cite{kermack1927contribution,anderson1991infectious,keeling2008modeling,albuquerque2016epidemiology} (Caps.~1--2) em um motor computacional verificado por testes unitários automatizados e livre de artefatos numéricos (integrador RK45 e transformação logarítmica de Dietz~\cite{dietz1976incidence}); (ii) calibrar e confrontar sistematicamente hipóteses biológicas rivais (imunidade permanente \textit{vs.} temporária, latência viral, portadores subclínicos, forçamento ambiental e tempo discreto) via critérios de informação ($\mathrm{AICc}/\mathrm{BIC}$) sobre dados reais auditados por assinatura criptográfica SHA-256; (iii) quantificar a incerteza paramétrica via \textit{bootstrap} e provar a invariância adimensional de $R_0$ frente à taxa de crescimento somático; e (iv) fornecer uma ferramenta quantitativa de apoio à decisão em conservação marinha capaz de mapear \textit{tipping points} ($R_0 = 1$) e comparar políticas de reabilitação clínica \textit{versus} mitigação ambiental.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_empirical_overview.pdf}
+  \caption{\textbf{Panorama empírico de 36 anos de fibropapilomatose em \textit{Chelonia mydas} na \textit{Indian River Lagoon} ($N = 4.149$; 1983--2018).} \textbf{(a)} Série temporal anual com intervalos de confiança de 95\% (Wilson), média anual ($49{,}3\%$) e extremos em 1993 ($28{,}3\%$) e 1998 ($71{,}9\%$). \textbf{(b)} Heterogeneidade sazonal altamente significativa ($\chi^2 = 42{,}05$, $\text{gl} = 3$, $p = 3{,}9 \times 10^{-9}$), com pico no outono ($59{,}9\%$). \textbf{(c)} Perfil de prevalência por classe de comprimento retilíneo da carapaça (SCL), atingindo pico de $73{,}3\%$ entre $35$ e $39{,}9$ cm, em consonância com as médias empíricas de indivíduos confirmados por recaptura como suscetíveis ($S$: $35{,}5$ cm), infectados ativos ($I$: $41{,}8$ cm) e recuperados ($R$: $53{,}8$ cm).}
+  \label{fig:empirical}
+\end{figure*}
+
+\section*{Resultados}
+
+\subsection*{Dinâmica empírica de 36 anos, sazonalidade e estrutura de coorte}
+A auditoria dos 4.149 registros individuais (1983--2018, sem anos faltantes) revelou 2.123 capturas positivas para FP (prevalência agregada de $51{,}17\%$; média anual de $49{,}29\% \pm 10{,}50\%$, amplitude de $28{,}33\%$ em 1993 a $71{,}86\%$ em 1998; Fig.~\ref{fig:empirical}a), sem tendência secular linear relevante ($-0{,}076$ pp/ano). Observou-se heterogeneidade sazonal pronunciada ($\chi^2 = 42{,}05$, $\text{gl} = 3$, $p = 3{,}91 \times 10^{-9}$; Fig.~\ref{fig:empirical}b), com prevalência máxima no outono ($59{,}9\%$, $n = 802$) e mínima no verão ($44{,}3\%$, $n = 853$).
+
+Ao longo do gradiente de comprimento retilíneo da carapaça (SCL, de $22{,}0$ a $78{,}6$ cm; percentil 95 em $63{,}1$ cm), a prevalência exibe uma curva epidêmica de coorte clássica (Fig.~\ref{fig:empirical}c): inicia baixa em recém-recrutados de $20$--$29{,}9$ cm ($15{,}8\%$, $n = 101$), ascende de forma convexa até o pico de $73{,}3\%$ em $35$--$39{,}9$ cm ($n = 950$) e declina monotonicamente para $10{,}7\%$--$13{,}6\%$ acima de $65$ cm. A progressão ontogenética confirmada por recapturas independentes reforça o fluxo unidirecional $S \to I \to R$: juvenis confirmados como pré-FP ($S$, $n = 57$) apresentaram SCL médio de $35{,}48 \pm 5{,}65$ cm, infectados ativos ($I$, $n = 2.123$) de $41{,}82 \pm 7{,}43$ cm e recuperados com regressão completa ($R$, $n = 79$) de $53{,}85 \pm 8{,}99$ cm.
+
+\subsection*{Seleção de modelos, invariância somática e triangulação de $R_0$}
+A Tabela~\ref{tab:models} e a Fig.~\ref{fig:selection} sintetizam a seleção estatística por máxima verossimilhança nos regimes de coorte ($N = 4.149$) e longitudinal ($36$ anos). Na modelagem de coorte por tempo de residência ($a = \max(0, (\mathrm{SCL} - L_0)/g)$, com $L_0 = 25{,}0$ cm e $g = 4{,}0$ cm/ano~\cite{kubis2009growth}), o modelo \textbf{SEIR} apresentou desempenho esmagadoramente superior ao SIR ($\Delta\mathrm{AICc} = -65{,}23$; razão de verossimilhanças $2\Delta\ell = 67{,}23$, $p < 10^{-15}$; peso de Akaike $w = 0{,}739$), capturando a concavidade inicial da curva de prevalência em indivíduos pequenos (Fig.~\ref{fig:selection}a).
+
+\begin{table*}[t]
+  \centering
+  \caption{\textbf{Seleção de modelos compartimentais por máxima verossimilhança (MLE) e critérios de informação.} Modelos de coorte ajustados sobre todas as $N = 4.149$ capturas individuais ($L_0 = 25$ cm, $g = 4{,}0$ cm/ano; $\bar{T}_{\mathrm{res}} = 4{,}87$ anos, $\mu = 0{,}205\;\mathrm{ano}^{-1}$) e modelos longitudinais ajustados sobre a série binomial anual de 36 anos (1983--2018). $k$: número de parâmetros livres; $w_i$: peso de Akaike.}
+  \label{tab:models}
+  \scriptsize\sffamily
+  \begin{tabular}{@{}llrrrrrrl@{}}
+    \toprule
+    \textbf{Bloco} & \textbf{Modelo} & $k$ & \textbf{NLL} & \textbf{AICc} & $\Delta$\textbf{AICc} & $w_i$ & $\hat{R}_0$ (Tipo II) & \textbf{Parâmetros-chave estimados} \\
+    \midrule
+    Coorte & \textbf{SEIR} & 3 & 2576,08 & \textbf{5158,17} & \textbf{0,00} & \textbf{0,739} & \textbf{7,17} [6,85--7,53] & $\hat{\lambda}=\hat{\sigma}=1{,}267$; $\hat{\gamma}=0{,}182\;\mathrm{ano}^{-1}$ \\
+    ($N=4.149$) & SEIRS & 4 & 2576,12 & 5160,25 & 2,08 & 0,261 & 7,17 & $\hat{w} \to 0{,}000$ (imunidade duradoura) \\
+     & SIR & 2 & 2609,70 & 5223,40 & 65,23 & $<10^{-14}$ & 4,54 [4,28--4,80] & $\hat{\lambda}=0{,}726$; $\hat{\gamma}=0{,}168\;\mathrm{ano}^{-1}$ \\
+     & SIRS & 3 & 2609,70 & 5225,40 & 67,23 & $<10^{-14}$ & 4,54 & $\hat{w} \to 0{,}000$ (sem perda de imunidade) \\
+    \midrule
+    Longitudinal & \textbf{SEIR forçado} & 7 & 2849,14 & \textbf{5716,29} & \textbf{0,00} & \textbf{1,000} & \textbf{4,96} & $T_f = 7{,}21$ anos; $\beta_0=1{,}53$; $\beta_1=0{,}65$ \\
+    (36 anos) & SIR autônomo & 4 & 2866,75 & 5742,79 & 26,50 & $<10^{-5}$ & 3,78 & $\hat{\beta}=1{,}09$; $\hat{\gamma}=0{,}082\;\mathrm{ano}^{-1}$ \\
+     & SIRS autônomo & 5 & 2866,35 & 5744,69 & 28,41 & $<10^{-6}$ & 3,03 & $\hat{\beta}=0{,}87$; $\hat{w}=0{,}091\;\mathrm{ano}^{-1}$ \\
+     & SEIR autônomo & 5 & 2867,13 & 5746,27 & 29,98 & $<10^{-6}$ & 5,26 & $\hat{\beta}=1{,}67$; $\sigma=1{,}267$ (fixo) \\
+     & Nulo constante & 1 & 2874,73 & 5751,58 & 35,30 & $<10^{-7}$ & --- & $\hat{p}=0{,}512$ (estacionário) \\
+     & Reed--Frost (disc.) & 4 & 2886,38 & 5782,06 & 65,77 & $<10^{-14}$ & --- & $\beta_d=15{,}0$; $\mu_d=0{,}48$; $|\Lambda|=0{,}185$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_model_selection_r0.pdf}
+  \caption{\textbf{Seleção estatística de modelos compartimentais e triangulação de $R_0$.} \textbf{(a)} Ajuste MLE de coorte aos dados reais por classe de SCL com faixa de confiança de 95\% do SEIR (500 reamostragens \textit{bootstrap}); o SEIR supera o SIR por $\Delta\mathrm{AICc} = -65{,}2$ e o SIRS colapsa para $\hat{w} = 0$. \textbf{(b)} Ajuste longitudinal (1983--2018): o SEIR periodicamente forçado ($T_f = 7{,}21$ anos; $w = 1{,}000$) acompanha as ondas multianuais, enquanto o SIR autônomo amortece e o Reed--Frost discreto falha ($\Delta\mathrm{AICc} = +65{,}8$). \textbf{(c)} Triangulação de $R_0$ entre sete especificações metodológicas (com IC 95\% \textit{bootstrap} para estimadores de coorte), todas no regime hiperendêmico ($R_0 \gg 1$).}
+  \label{fig:selection}
+\end{figure*}
+
+Duas propriedades estruturais emergiram diretamente dos dados. Primeiro, nos modelos SIRS e SEIRS, a taxa de perda de imunidade convergiu para o contorno nulo ($\hat{w} \to 0$; $\Delta\mathrm{AICc} = +2{,}0$ a $+2{,}1$), corroborando matematicamente a ausência de recidivas após regressão completa observada em campo~\cite{kelley2022longterm}. Segundo, no SEIR de coorte, a probabilidade marginal $p_I(a)$ é algebricamente simétrica em $(\lambda, \sigma)$, levando ao ótimo simétrico $\hat{\lambda} = \hat{\sigma} = 1{,}267\;\mathrm{ano}^{-1}$ (IC 95\%: $1{,}200$--$1{,}336$), o que corresponde a um tempo médio até infecção $A = 0{,}79$ ano e período latente $1/\hat{\sigma} = 0{,}79$ ano ($\approx 9{,}5$ meses, compatível com a janela experimental de 4--12 meses descrita para ChHV5~\cite{herbst1995experimental}), seguido de duração clínica média $1/\hat{\gamma} = 5{,}51$ anos (IC 95\% para $\hat{\gamma}$: $0{,}173$--$0{,}192\;\mathrm{ano}^{-1}$). Mesmo ajustado exclusivamente sobre o indicador binário \texttt{FP} (sem utilizar os rótulos de recaptura), o SEIR previu comprimentos médios ponderados de $33{,}6$ cm ($S+E$), $42{,}3$ cm ($I$) e $49{,}6$ cm ($R$), reproduzindo fielmente o gradiente empírico de recapturas ($35{,}5$, $41{,}8$ e $53{,}8$ cm).
+
+\textbf{Teorema empírico de invariância ao crescimento somático.} Variando a taxa de crescimento juvenil em $g \in \{3{,}0;\, 4{,}0;\, 5{,}0\}$ cm/ano~\cite{kubis2009growth}, todas as taxas dimensionais escalam linearmente com $g$ (por exemplo, no SEIR, $1/\hat{\gamma}$ varia de $7{,}34$ para $4{,}41$ anos e $1/\hat{\sigma}$ de $1{,}05$ para $0{,}63$ ano), mas o tempo médio de residência $\bar{T}_{\mathrm{res}}$ escala como $g^{-1}$. Consequentemente, a razão adimensional $R_0 = 1 + \hat{\lambda}/\mu$ (sobrevivência Tipo II~\cite{anderson1991infectious}, $\mu = 1/\bar{T}_{\mathrm{res}}$) e $R_{0,\mathrm{T1}} = \hat{\lambda} L / (1 - e^{-\hat{\lambda} L})$ (sobrevivência Tipo I, $L = 9{,}53$ anos no percentil 95) permanecem \textbf{estritamente invariantes até quatro algarismos significativos}: $R_{0,\mathrm{T2}}^{\mathrm{SIR}} = 4{,}536$, $R_{0,\mathrm{T1}}^{\mathrm{SIR}} = 6{,}923$, $R_{0,\mathrm{T2}}^{\mathrm{SEIR}} = 7{,}170$ e $R_{0,\mathrm{T1}}^{\mathrm{SEIR}} = 12{,}068$. Omitir o estágio latente $E$ subestima $R_0$ em $36{,}7\%$ ($4{,}54$ \textit{vs.} $7{,}17$), confirmando a advertência clássica da Sec.~2.5 de Keeling \& Rohani~\cite{keeling2008modeling}.
+
+Na série longitudinal de 36 anos (Fig.~\ref{fig:selection}b), o modelo \textbf{SEIR com forçamento ambiental periódico} venceu de forma absoluta ($w = 1{,}000$; $\Delta\mathrm{AICc} = -26{,}50$ sobre o SIR autônomo e $-35{,}30$ sobre o modelo nulo), estimando período de forçamento $T_f = 7{,}21$ anos e $R_0 = 4{,}96$. Em contrapartida, o mapa discreto de Reed--Frost (Sec.~2.7) obteve desempenho inferior até mesmo ao modelo constante ($\Delta\mathrm{AICc} = +65{,}77$), pois sua hipótese de recuperação completa em um único intervalo geracional ($\gamma = 1\;\mathrm{ano}^{-1}$) é incompatível com uma doença crônica de múltiplos anos. A triangulação entre os sete estimadores (Fig.~\ref{fig:selection}c) converge para um consenso hiperendêmico $R_0 \in [3{,}78;\, 7{,}17]$ sob demografia Tipo II (fração crítica $p_c = 1 - 1/R_0 \in [73{,}6\%;\, 86{,}1\%]$).
+
+\subsection*{Estabilidade Jacobiana, espectro empírico e rigor numérico}
+No equilíbrio endêmico do SEIR calibrado ($S^* = 0{,}139$, $E^* = 0{,}120$, $I^* = 0{,}393$, $R^* = 0{,}348$), o equilíbrio livre de doença $(1,0,0,0)$ é instável ($\Lambda_{\max} > 0$), enquanto a matriz Jacobiana no equilíbrio endêmico possui autovalores $\Lambda \in \{-0{,}205;\; -2{,}263;\; -0{,}534 \pm 0{,}183\,i\}$, todos com $\mathrm{Re}(\Lambda) < 0$ (foco espiral assintoticamente estável; Fig.~\ref{fig:stability}a). Como o tempo característico de amortecimento é muito curto ($1/|\mathrm{Re}(\Lambda)| = 1{,}87$ ano) e o período exato das oscilações amortecidas ($T_{\mathrm{exato}} = 2\pi / 0{,}183 = 34{,}4$ anos; aproximação $T_{\mathrm{aprox}} = 2\pi\sqrt{AG} = 10{,}1$ anos) difere amplamente do pico espectral empírico da FFT em \textbf{$7{,}20$ anos} (potência $2{,}63$, $4{,}5\times$ superior ao segundo harmônico; Fig.~\ref{fig:stability}b), conclui-se que os ciclos de $\sim 7$ anos observados ao longo de 36 anos \emph{não} são oscilações endógenas amortecidas. Tampouco decorrem de flutuações na estrutura etária amostrada (correlação entre SCL médio anual e prevalência: $r = -0{,}136$, $p = 0{,}43$), apontando para forçamento ambiental exógeno periódico (ex.: ciclos plurianuais de eutrofização e variabilidade climática costeira).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_stability_numerical.pdf}
+  \caption{\textbf{Estabilidade dinâmica, análise espectral e verificação numérica (Box 2.3).} \textbf{(a)} Retrato de fase $(S, I)$ do SEIR calibrado ($R_0 = 7{,}17$): trajetórias partindo de invasão, reemergência ou pico epidêmico convergem rapidamente em espiral amortecida para o equilíbrio endêmico ($S^* = 0{,}14$; $I^* = 0{,}39$), pois $\mathrm{Re}(\Lambda) = -0{,}534 < 0$. \textbf{(b)} Periodograma (FFT) da série anual sem tendência destacando o ciclo dominante empírico de $7{,}20$ anos frente ao período teórico amortecido ($T_{\mathrm{aprox}} = 10{,}1$ anos). \textbf{(c)} Comparação de integradores (Box 2.3): a transformação logarítmica de Dietz coincide com o RK45 adaptativo em $1{,}4 \times 10^{-10}$, enquanto o método de Euler gera distorções de $11{,}5$ pp ($\Delta t = 0{,}5$ ano) e $17{,}3$ pp ($\Delta t = 0{,}8$ ano).}
+  \label{fig:stability}
+\end{figure*}
+
+No teste de rigor numérico do Box~2.3 (Fig.~\ref{fig:stability}c), a formulação log-transformada de Dietz~\cite{dietz1976incidence} ($\hat{x} = \ln S$, $\hat{y} = \ln I$) coincidiu com o RK45 adaptativo até erro máximo absoluto de $1{,}42 \times 10^{-10}$ (RK4 clássico com $\Delta t = 0{,}1$ ano: $4{,}04 \times 10^{-7}$), preservando positividade estrita. Já o integrador explícito de Euler introduziu erros de $11{,}5$ pp ($\Delta t = 0{,}5$ ano) e $17{,}3$ pp ($\Delta t = 0{,}8$ ano), distorcendo a amplitude e a fase do pico epidêmico. Adicionalmente, a auditoria algébrica do código permitiu identificar e corrigir três gralhas tipográficas conhecidas na edição impressa de Keeling \& Rohani~\cite{keeling2008modeling}: $I^* = (\mu/\beta)(R_0 - 1)$ na Eq.~(2.19) (em vez de $\mu/\gamma$), sinal negativo em $-\beta I^* - \mu - \Lambda$ na Eq.~(2.21) e sinal positivo em $S_{t+1} = \mu + S_t e^{-\beta I_t}$ na Eq.~(2.60).
+
+\subsection*{Mortalidade induzida: frequência \textit{versus} densidade}
+Aplicando as Eqs.~(2.32) e~(2.35) da Sec.~2.2.1 de Keeling \& Rohani~\cite{keeling2008modeling} ao regime da IRL (Fig.~\ref{fig:mortality}), a escolha da função de transmissão altera substancialmente o risco demográfico quando tumores severos elevam a probabilidade clínica de morte ($\rho$). Sob transmissão dependente de densidade ($\beta X Y$), o declínio populacional reduz a taxa de contatos, amortecendo parcialmente o colapso; sob dependência de frequência ($\beta X Y / N$, típica de agregações de forrageamento em bancos de fanerógamas marinhas), a força de infecção permanece elevada mesmo em densidades menores. No ponto calibrado $R_0^{\mathrm{SEIR}} = 7{,}17$, uma letalidade $\rho = 0{,}50$ reduz a população juvenil de equilíbrio $N^*/K$ para $57{,}0\%$ sob densidade contra $53{,}7\%$ sob frequência ($-3{,}2$ pp extras); em surtos severos ($\rho = 0{,}75$), a diferença amplia-se para $35{,}5\%$ contra $27{,}9\%$ --- isto é, um colapso de $72{,}1\%$ da população juvenil sob transmissão dependente de frequência ($7{,}5$ pp adicionais de perda ecológica; Fig.~\ref{fig:mortality}b).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig4_mortality_freq_vs_dens.pdf}
+  \caption{\textbf{Impacto demográfico da mortalidade induzida pela FP (Sec.~2.2.1 / Fig.~2.8 aplicada à IRL).} \textbf{(a)} Fração populacional de equilíbrio $N^*/K$ em função de $R_0$ para letalidades $\rho \in \{0{,}25;\, 0{,}50;\, 0{,}75\}$ sob transmissão dependente de frequência (linhas cheias) \textit{vs.} densidade (tracejadas). \textbf{(b)} Depleção populacional em função de $\rho$ nos regimes calibrados ($R_0 = 4{,}54$ no SIR e $R_0 = 7{,}17$ no SEIR); em $\rho = 75\%$, a transmissão dependente de frequência acarreta $7{,}5$ pp adicionais de colapso populacional.}
+  \label{fig:mortality}
+\end{figure*}
+
+\subsection*{Tipping points ($R_0 = 1$) e contrafactuais de conservação}
+A Fig.~\ref{fig:control}a mapeia a superfície $R_0(\beta, \gamma)$ do modelo SEIR e a fronteira analítica do \textit{tipping point} $\beta_{\mathrm{crit}}(\gamma) = (\gamma + \mu)(\sigma + \mu)/\sigma$. A IRL ocupa uma região profundamente hiperendêmica ($\beta = 3{,}22\;\mathrm{ano}^{-1}$, $\gamma = 0{,}182\;\mathrm{ano}^{-1}$, $R_0 = 7{,}17$), distante do limiar de eliminação. Na simulação contrafactual de 30 anos (Fig.~\ref{fig:control}b; Tabela~\ref{tab:interventions}), quadruplicar a taxa de remoção clínica via resgate e reabilitação ($4\times\;\gamma$) reduz $I(t)$ em $68{,}0\%$ após 20 anos, mas mantém $R_0^{\mathrm{ef}} = 2{,}98$ (endemia persistente). Uma estratégia combinada realista ($-65\%$ em $\beta$ + $2{,}5\times$ remoção clínica) reduz a prevalência clínica em $80{,}2\%$ ($R_0^{\mathrm{ef}} = 1{,}47$), aproximando o sistema do limiar crítico, mas apenas uma redução ambiental de $90\%$ em $\beta$ cruza o \textit{tipping point} ($R_0^{\mathrm{ef}} = 0{,}72 < 1$; redução de $95{,}9\%$ em 20 anos e eliminação assintótica).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_tipping_points_control.pdf}
+  \caption{\textbf{Análise de sensibilidade, \textit{tipping point} ($R_0 = 1$) e intervenções contrafactuais (Sec.~1.3).} \textbf{(a)} Superfície $R_0(\beta, \gamma)$ no SEIR com a fronteira analítica $R_0 = 1$ (vermelho) e o ponto calibrado da IRL (estrela). \textbf{(b)} Trajetórias de prevalência clínica $I(t)$ em 30 anos para sete estratégias de manejo. \textbf{(c)} Curvas $R_0^{\mathrm{ef}}(u)$ \textit{vs.} esforço de controle $u$: no SEIR, a mitigação ambiental atinge eliminação em $u^* = 86{,}1\%$ (contra $92{,}9\%$ na reabilitação clínica); no SICR com portadores subclínicos de ChHV5 ($q = 0{,}35$, $\varepsilon = 0{,}30$, $\Gamma = 0{,}10\;\mathrm{ano}^{-1}$), a reabilitação clínica pura esbarra no piso irredutível $R_0^{\mathrm{port}} = 1{,}22 > 1$ e nunca elimina a doença.}
+  \label{fig:control}
+\end{figure*}
+
+O achado mais relevante para políticas de conservação emerge ao incorporar portadores subclínicos de ChHV5 (modelo SICR, Sec.~2.6; Fig.~\ref{fig:control}c), amplamente documentados por PCR em tartarugas clinicamente sadias~\cite{pagekarjian2015detection,alfaronunez2016global}. Sob fração subclínica $q = 0{,}35$, transmissibilidade relativa $\varepsilon = 0{,}30$ e depuração crônica $\Gamma = 0{,}10\;\mathrm{ano}^{-1}$ (calibrado ao mesmo $R_0 = 7{,}17$), a remoção exclusiva de indivíduos com tumores visíveis ($\alpha_{\mathrm{clin}} \to \infty$) não alcança o reservatório silencioso, colidindo com um \textbf{piso irredutível} $R_0^{\mathrm{port}} = q\varepsilon\beta / (\Gamma + \mu) = 1{,}22 > 1$: nenhum esforço clínico isolado consegue extinguir a circulação viral. Por outro lado, a mitigação ambiental (redução de $\beta$ via controle de escoamento de nutrientes, qualidade hídrica e redução de estresse térmico/trófico) atua simultaneamente sobre as vias sintomática e assintomática, preservando o limiar crítico $u^* = 86{,}1\%$.
+
+\begin{table}[h]
+  \centering
+  \caption{\textbf{Desempenho contrafactual de estratégias de conservação em 20 anos (SEIR calibrado; $I_0 = 39{,}3\%$, $R_0 = 7{,}17$).}}
+  \label{tab:interventions}
+  \scriptsize\sffamily
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \textbf{Cenário de manejo} & $R_0^{\mathrm{ef}}$ & $I_{20\mathrm{a}}$ (\%) & \textbf{Red. (\%)} & \textbf{Elim.?} \\
+    \midrule
+    Linha de base (sem ação) & 7,17 & 39,3 & 0,0 & Não \\
+    Mitigação ambiental ($-50\%\;\beta$) & 3,59 & 33,0 & 16,1 & Não \\
+    Reabilitação clínica ($2\times\;\gamma$) & 4,88 & 24,7 & 37,1 & Não \\
+    Mitigação ambiental ($-75\%\;\beta$) & 1,79 & 19,6 & 50,2 & Não \\
+    Reabilitação intensiva ($4\times\;\gamma$) & 2,98 & 12,6 & 68,0 & Não \\
+    Combinada ($-65\%\;\beta + 2{,}5\times\;\gamma$) & 1,47 & 7,8 & 80,2 & Não \\
+    \textbf{Mitigação ambiental ($-90\%\;\beta$)} & \textbf{0,72} & \textbf{1,6} & \textbf{95,9} & \textbf{Sim} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section*{Discussão}
+
+Os resultados ilustram na prática o argumento central de Keeling \& Rohani~\cite{keeling2008modeling}: modelos mecanísticos simples, calibrados com rigor estatístico sobre dados reais de longo prazo, revelam mecanismos invisíveis a ajustes descritivos. Enquanto o modelo ordinal bayesiano de Kelley \textit{et al.}~\cite{kelley2022longterm} demonstrou com mérito que a regressão tumoral é o desfecho predominante na IRL, nossa abordagem mecanística avança em quatro frentes inéditas: (1) quantifica a forte evidência de um estágio latente $E$ de $\approx 9{,}5$ meses ($\Delta\mathrm{AICc} = -65{,}2$ frente ao SIR), consistente com experimentos de transmissão livre de células de ChHV5~\cite{herbst1995experimental}; (2) prova que a remoção de $E$ induz viés negativo de $37\%$ em $R_0$ e que $R_0$ é estritamente invariante à incerteza linear na taxa de crescimento somático $g$; (3) explica matematicamente por que ciclos de $\approx 7{,}2$ anos persistem por três décadas apesar do forte amortecimento endógeno ($\mathrm{Re}(\Lambda) = -0{,}534\;\mathrm{ano}^{-1}$), apontando para forçamento ambiental exógeno; e (4) demonstra que hospitais de reabilitação, embora essenciais para o bem-estar individual e capazes de reduzir a carga clínica em $37\%$--$68\%$, são matematicamente insuficientes para erradicar a enzootia caso exista transmissão subclínica significativa~\cite{pagekarjian2015detection,alfaronunez2016global}.
+
+Reconhecemos limitações transparentes que orientam extensões futuras. Primeiro, dados transversais baseados apenas na presença visual de tumores (\texttt{FP}) implicam simetria estrutural entre $\lambda$ e $\sigma$ no SEIR e não identificam diretamente $(q, \varepsilon, \Gamma)$ no SICR; acoplar inquéritos longitudinais de qPCR/sorologia eliminaria essa não-identificabilidade. Segundo, assumimos mistura homogênea e mortalidade uniforme por idade, embora a severidade tumoral possa variar espacialmente e entre áreas de alimentação costeiras --- inclusive em ecossistemas brasileiros sob pressão antrópica semelhante~\cite{rossi2016fibropapillomatosis}. Terceiro, a modelagem estocástica (Gillespie) com estrutura espacial em metapopulações constitui o passo natural subsequente dentro do arcabouço de Keeling \& Rohani.
+
+\section*{Métodos}
+
+\textbf{Dados e pré-processamento reprodutível.} Utilizamos integralmente a base pública CC0 de Kelley \textit{et al.}~\cite{kelley2022dataset} (Dryad \texttt{10.5061/dryad.ttdz08kzn}, obtida via espelho oficial Zenodo \texttt{5797006} com verificação automática SHA-256 \texttt{593bcda...1b25d} em \texttt{src/data\_pipeline.py}). Cada uma das $N = 4.149$ capturas contém ano (1983--2018), estação do ano, SCL contínuo e discretizado (\texttt{SCLbinned}), presença clínica de tumores (\texttt{FP} $\in \{0,1\}$) e indicadores de recaptura (\texttt{y0}: $S$ confirmado, $n=57$; \texttt{y1}: $I$, $n=2.123$; \texttt{y2}: $R$ confirmado, $n=79$). O tempo estimado de residência nerítica foi calculado como $a_i = \max(0, (\mathrm{SCL}_i - L_0)/g)$, com $L_0 = 25{,}0$ cm e análise de sensibilidade em $g \in \{3{,}0;\, 4{,}0;\, 5{,}0\}$ cm/ano~\cite{kubis2009growth}.
+
+\textbf{Modelos compartimentais.} Em proporções populacionais com recrutamento e emigração balanceados à taxa $\mu$, o sistema SEIR com forçamento opcional $\beta(t) = \beta_0[1 + \beta_1 \cos(2\pi t / T_f - \phi)]$ (Sec.~2.5) é regido por:
+\begin{equation}
+  \begin{aligned}
+    \dot{S} &= \mu - (\beta(t) I + \mu) S, & \dot{E} &= \beta(t) S I - (\sigma + \mu) E, \\
+    \dot{I} &= \sigma E - (\gamma + \mu) I, & \dot{R} &= \gamma I - \mu R,
+  \end{aligned}
+  \label{eq:seir}
+\end{equation}
+com $R_0^{\mathrm{SEIR}} = \frac{\beta \sigma}{(\gamma + \mu)(\sigma + \mu)}$. Os casos SIR ($\sigma \to \infty$), SIRS (termo $+wR$ em $\dot{S}$ e $-wR$ em $\dot{R}$, Sec.~2.4), SICR com portadores crônicos $C$ (Sec.~2.6, $R_0 = \frac{\beta}{\gamma+\mu} + \frac{q\gamma}{\gamma+\mu}\frac{\varepsilon\beta}{\Gamma+\mu}$), o sistema log-transformado de Dietz~\cite{dietz1976incidence} ($\dot{\hat{x}} = \mu e^{-\hat{x}} - \beta e^{\hat{y}} - \mu$, $\dot{\hat{y}} = \beta e^{\hat{x}} - \mu - \gamma$, Box~2.3) e o mapa discreto de Reed--Frost corrigido ($S_{t+1} = \mu_d + S_t e^{-\beta_d I_t}$, $E_{t+1} = S_t(1 - e^{-\beta_d I_t})$, $I_{t+1} = E_t$, Sec.~2.7) estão implementados em \texttt{src/models.py}.
+
+Para uma coorte juvenil exposta à força de infecção endêmica constante $\lambda = \beta I^*$ ao longo do tempo de residência $a$, resolvemos analiticamente o sistema linear de Markov subjacente. No SIR, $p_I(a) = \frac{\lambda}{\lambda - \gamma}(e^{-\gamma a} - e^{-\lambda a})$; no SEIR, $p_I(a) = \lambda\sigma \sum_{k \in \{\lambda,\sigma,\gamma\}} e^{-k a} / \prod_{j \neq k}(j - k)$, validado contra a exponencial matricial $\exp(\mathbf{Q}a)$ em \texttt{tests/test\_models.py}. Sob mortalidade induzida $\rho$ (Sec.~2.2.1), a população de equilíbrio normalizada pela capacidade de suporte $K = \nu/\mu$ segue $N^*/K = [1 + (1-\rho)(R_0-1)]/R_0$ sob dependência de densidade (Eq.~2.32) e $N^*/K = R_0(1-\rho)/(R_0 - \rho)$ sob dependência de frequência (Eq.~2.35).
+
+\textbf{Inferência, seleção de modelos e verificação.} Os parâmetros de coorte foram estimados minimizando a log-verossimilhança negativa de Bernoulli $-\sum_{i=1}^{4149}[y_i \ln p_I(a_i) + (1-y_i)\ln(1 - p_I(a_i))]$ via Nelder--Mead/L-BFGS-B com múltiplas inicializações (\texttt{src/fitting.py}); os modelos longitudinais utilizaram verossimilhança binomial sobre $(k_t, n_t)$ para $t \in [1983, 2018]$. Modelos concorrentes foram classificados por $\mathrm{AICc} = 2k + 2\,\mathrm{NLL} + \frac{2k(k+1)}{n - k - 1}$ e pesos de Akaike~\cite{burnham2002model}. Intervalos de confiança de 95\% foram obtidos por \textit{bootstrap} não-paramétrico ($B = 500$ reamostragens, semente fixa \texttt{42}). A análise espectral aplicou FFT à série anual sem tendência linear, e a estabilidade local foi avaliada pelos autovalores da matriz Jacobiana (\texttt{src/analysis.py}). Nove testes unitários em \texttt{pytest} verificam conservação de massa, positividade, tamanho final epidêmico (Eq.~2.7), limiar $R_0 = 1$, convergência de Dietz/RK45, mortalidade da Fig.~2.8 e estabilidade no círculo unitário de Reed--Frost.
+
+\section*{Disponibilidade de Dados, Código e Uso de IA}
+
+Todos os scripts Python, testes automatizados (\texttt{pytest -v}), tabelas processadas, código-fonte \LaTeX\ e instruções de execução em um único comando (\texttt{python run\_all.py}) estão publicamente disponíveis no GitHub: \url{https://github.com/David-Erick/epidemiologia-computacional-fibropapilomatose-tartarugas}. Os dados brutos de Kelley \textit{et al.}~\cite{kelley2022dataset} possuem licença CC0 (domínio público; Dryad DOI \texttt{10.5061/dryad.ttdz08kzn}; espelho Zenodo \texttt{5797006}).
+
+\textbf{Transparência no uso de Inteligência Artificial.} Ferramentas de IA generativa (Google Antigravity / Gemini) foram empregadas como assistente de engenharia científica na prototipagem dos módulos em Python, estruturação dos testes automatizados e diagramação \LaTeX. Todas as equações diferenciais, critérios de seleção de modelos, resultados numéricos e a correção das três gralhas do livro-texto foram auditados matematicamente e executados sobre os dados reais. O registro integral dos \textit{prompts} utilizados e das validações humanas está documentado em \url{https://github.com/David-Erick/epidemiologia-computacional-fibropapilomatose-tartarugas/blob/main/ai_prompts/prompts_utilizados.md}.
+
+{\footnotesize
+\bibliographystyle{unsrtnat}
+\setlength{\bibsep}{1.6pt}
+\bibliography{references}
+}
+
+\end{document}
