@@ -51,3 +51,15 @@ Durante a construção dos módulos `src/data_pipeline.py`, `src/models.py`, `sr
    - Na calibração de coorte por `SCL`, verificou-se analiticamente que $p_I(a)$ no SEIR é simétrico em $(\lambda, \sigma)$, motivando o reporte explícito do perfil de verossimilhança em $1/\sigma \in [0{,}10;\, 1{,}25]$ ano e da invariância adimensional de $R_0$ frente à taxa de crescimento somático $g \in \{3, 4, 5\}$ cm/ano.
    - Na análise contrafactual com portadores assintomáticos (SICR), refinou-se a formulação algébrica para distinguir explicitamente a via pós-clínica (Keeling & Rohani Eqs. 2.56–2.59, onde a remoção clínica $\alpha_{\mathrm{clin}}$ desvia sintomáticos diretamente para $R$ sem alimentar $C$) da via subclínica documentada para ChHV5 (fração $q$ que entra diretamente em $C$ sem tumor visível, gerando o piso irredutível $R_0^{\mathrm{port}} = 1{,}22 > 1$).
 3. **Inspeção visual iterativa das figuras e páginas do PDF:** todas as 5 figuras geradas em 300 DPI (`paper/figures/fig1..fig5.png`) e todas as páginas compiladas de `paper/main.pdf` foram inspecionadas visualmente para eliminar sobreposições de legendas/anotações, uniformizar a notação numérica em português (vírgula decimal) e garantir aderência estrita ao limite de 2 a 6 páginas no formato *Nature Scientific Reports*.
+
+---
+
+## Fase 4 — Adequação ao Formato de Submissão da Turma e Síntese de Contribuição
+
+### Prompt 5 (Alinhamento ao formato da turma e destaque de contribuição nos Resultados)
+> "Está bom, mas o artigo não está no formato correto. Analise essa planilha e veja como é o modelo a partir do trabalho de outros alunos. Também tente nos resultados mostrar como o trabalho contribui para o campo de pesquisa de forma breve."
+
+**Ajustes realizados e verificados:**
+- Conversão de `paper/main.tex` para o layout canônico de submissão da *Nature Scientific Reports* utilizado pela turma (coluna única `10pt`, A4, margens equilibradas, `authblk`, afiliação oficial `DEINFO / BSI / UFRPE`, seções limpas sem numeração e seções obrigatórias finais de disponibilidade e conflito de interesses), fechando em **6 páginas exatas** sem avisos de compilação (`0 Overfull/Underfull`).
+- Inclusão da subseção breve **Contribuição para o campo de pesquisa** ao final de **Resultados**, sintetizando o avanço metodológico frente às regressões fenomenológicas prévias e o impacto direto para políticas de conservação marinha.
+
